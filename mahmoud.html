@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Visual CV - Photographer</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.5;
+            padding: 16px 12px 30px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ---------- PROFILE HEADER ---------- */
+        .profile {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .profile-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #000;
+            margin-bottom: 12px;
+        }
+
+        .profile h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #000;
+        }
+
+        .profile .title {
+            font-size: 15px;
+            color: #666;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .profile .bio {
+            font-size: 14px;
+            color: #555;
+            max-width: 400px;
+            margin: 10px auto 0;
+            padding: 0 10px;
+        }
+
+        /* ---------- CONTACT BADGES ---------- */
+        .contact-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 16px 0 22px;
+        }
+
+        .contact-badges a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: #f5f5f5;
+            border-radius: 30px;
+            font-size: 13px;
+            color: #000;
+            text-decoration: none;
+            border: 1px solid #eaeaea;
+            transition: all 0.2s;
+        }
+
+        .contact-badges a:hover {
+            background: #000;
+            color: #fff;
+            border-color: #000;
+        }
+
+        .contact-badges i {
+            font-size: 14px;
+        }
+
+        /* ---------- SECTION TITLES ---------- */
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #000;
+            padding-bottom: 8px;
+            margin: 28px 0 16px;
+            border-bottom: 2px solid #000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            font-size: 16px;
+            color: #000;
+        }
+
+        /* ---------- SKILLS TAGS ---------- */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .skills span {
+            padding: 6px 16px;
+            background: #f5f5f5;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #222;
+            border: 1px solid #eaeaea;
+        }
+
+        /* ---------- EXPERIENCE / EDUCATION CARDS ---------- */
+        .card {
+            background: #fafafa;
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            border-left: 3px solid #000;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .card .sub {
+            font-size: 13px;
+            color: #666;
+            font-weight: 400;
+            margin-top: 1px;
+        }
+
+        .card .date {
+            font-size: 12px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #444;
+            margin-top: 6px;
+        }
+
+        /* ---------- MEDIA GRID (PHOTOS + VIDEOS) ---------- */
+        .media-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .media-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f0f0f0;
+            aspect-ratio: 1 / 1;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .media-item:active {
+            transform: scale(0.97);
+        }
+
+        .media-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .media-item .video-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #000;
+        }
+
+        .media-item .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .media-item .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .media-item .play-overlay i {
+            color: #fff;
+            font-size: 40px;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .media-item .badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            font-size: 10px;
+            padding: 3px 10px;
+            border-radius: 12px;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
+        }
+
+        .media-item .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 12px 12px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+            color: #fff;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* ---------- FULLSCREEN LIGHTBOX (for mobile) ---------- */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 999;
+            padding: 20px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            font-size: 28px;
+            color: #000;
+            background: rgba(255, 255, 255, 0.9);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .lightbox-content {
+            width: 100%;
+            max-width: 500px;
+            max-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content img,
+        .lightbox-content video {
+            width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #f5f5f5;
+        }
+
+        .lightbox-content video {
+            background: #000;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #ddd;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            color: #000;
+            z-index: 10;
+        }
+
+        .lightbox-nav.prev {
+            left: 12px;
+        }
+
+        .lightbox-nav.next {
+            right: 12px;
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: 30px;
+            color: #888;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 60px;
+            color: #222;
+            font-size: 15px;
+            font-weight: 500;
+            text-align: center;
+            max-width: 80%;
+        }
+
+        /* ---------- TESTIMONIALS ---------- */
+        .testimonial {
+            background: #f7f7f7;
+            padding: 16px 18px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border-left: 3px solid #000;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .testimonial .client {
+            font-weight: 600;
+            color: #000;
+            margin-top: 6px;
+            display: block;
+            font-style: normal;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #aaa;
+            padding: 30px 0 10px;
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+        }
+
+        .footer span {
+            color: #000;
+        }
+
+        /* ---------- RESPONSIVE TWEAKS ---------- */
+        @media (max-width: 400px) {
+            .media-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .profile h1 {
+                font-size: 22px;
+            }
+
+            .contact-badges a {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .media-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+
+        /* Prevent body scroll when lightbox open */
+        .no-scroll {
+            overflow: hidden;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== PROFILE ===== -->
+    <div class="profile">
+        <img class="profile-avatar" src="https://images.unsplash.com/photo-1554080353-a576cf803bda?w=200&h=200&fit=crop&crop=face" alt="Profile" />
+        <h1>Alex Morgan</h1>
+        <div class="title">Visual Storyteller · Photographer</div>
+        <p class="bio">
+            Capturing authentic moments through photography &amp; film. 
+            Based in NYC, available worldwide.
+        </p>
+    </div>
+
+    <!-- ===== CONTACT ===== -->
+    <div class="contact-badges">
+        <a href="mailto:alex@example.com"><i class="fas fa-envelope"></i> Email</a>
+        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+        <a href="#"><i class="fas fa-phone"></i> +1 234 567 890</a>
+    </div>
+
+    <!-- ===== SKILLS ===== -->
+    <div class="section-title"><i class="fas fa-camera"></i> Skills</div>
+    <div class="skills">
+        <span>Portrait</span>
+        <span>Landscape</span>
+        <span>Studio</span>
+        <span>Cinematic Video</span>
+        <span>Drone</span>
+        <span>Lightroom</span>
+        <span>Premiere Pro</span>
+    </div>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <div class="section-title"><i class="fas fa-briefcase"></i> Experience</div>
+
+    <div class="card">
+        <h3>Freelance Photographer</h3>
+        <div class="sub">Self-Employed · NYC</div>
+        <div class="date">2018 – Present</div>
+        <p>Specializing in portraits, events, and commercial campaigns. Worked with 50+ clients across fashion, music, and lifestyle.</p>
+    </div>
+
+    <div class="card">
+        <h3>Video Editor</h3>
+        <div class="sub">Studio 23 · Brooklyn</div>
+        <div class="date">2016 – 2018</div>
+        <p>Edited promotional videos, documentaries, and social media content. Managed post-production workflow for 10+ projects monthly.</p>
+    </div>
+
+    <!-- ===== EDUCATION ===== -->
+    <div class="section-title"><i class="fas fa-graduation-cap"></i> Education</div>
+
+    <div class="card">
+        <h3>BFA in Photography</h3>
+        <div class="sub">School of Visual Arts · NYC</div>
+        <div class="date">2012 – 2016</div>
+        <p>Focus on documentary photography and cinematography. Graduated with honors.</p>
+    </div>
+
+    <!-- ===== PORTFOLIO / MEDIA GRID ===== -->
+    <div class="section-title"><i class="fas fa-images"></i> Portfolio</div>
+
+    <div class="media-grid" id="mediaGrid">
+
+        <!-- PHOTO 1 -->
+        <div class="media-item" data-type="photo" data-caption="Golden Valley · Landscape">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400&h=400&fit=crop" alt="Golden Valley" loading="lazy" />
+            <span class="badge"><i class="fas fa-camera"></i> Photo</span>
+            <div class="caption">Golden Valley</div>
+        </div>
+
+        <!-- PHOTO 2 -->
+        <div class="media-item" data-type="photo" data-caption="Elena · Portrait">
+            <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&h=400&fit=crop" alt="Portrait" loading="lazy" />
+            <span class="badge"><i class="fas fa-camera"></i> Photo</span>
+            <div class="caption">Elena · Portrait</div>
+        </div>
+
+        <!-- VIDEO 1 -->
+        <div class="media-item" data-type="video" data-caption="Mountain Dreams · Cinematic">
+            <div class="video-wrapper">
+                <video muted preload="metadata" poster="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400&h=400&fit=crop">
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+                </video>
+            </div>
+            <div class="play-overlay"><i class="fas fa-play-circle"></i></div>
+            <span class="badge"><i class="fas fa-video"></i> Video</span>
+            <div class="caption">Mountain Dreams</div>
+        </div>
+
+        <!-- PHOTO 3 -->
+        <div class="media-item" data-type="photo" data-caption="City Lights · Urban">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&h=400&fit=crop" alt="City Lights" loading="lazy" />
+            <span class="badge"><i class="fas fa-camera"></i> Photo</span>
+            <div class="caption">City Lights</div>
+        </div>
+
+        <!-- VIDEO 2 -->
+        <div class="media-item" data-type="video" data-caption="Artist in Focus · Interview">
+            <div class="video-wrapper">
+                <video muted preload="metadata" poster="https://images.unsplash.com/photo-1554080353-a576cf803bda?w=400&h=400&fit=crop">
+                    <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4" />
+                </video>
+            </div>
+            <div class="play-overlay"><i class="fas fa-play-circle"></i></div>
+            <span class="badge"><i class="fas fa-video"></i> Video</span>
+            <div class="caption">Artist in Focus</div>
+        </div>
+
+        <!-- PHOTO 4 -->
+        <div class="media-item" data-type="photo" data-caption="Misty Pines · Forest">
+            <img src="https://images.unsplash.com/photo-1470071459604-7b8ec44ff5e9?w=400&h=400&fit=crop" alt="Misty Pines" loading="lazy" />
+            <span class="badge"><i class="fas fa-camera"></i> Photo</span>
+            <div class="caption">Misty Pines</div>
+        </div>
+
+        <!-- VIDEO 3 -->
+        <div class="media-item" data-type="video" data-caption="City Pulse · Timelapse">
+            <div class="video-wrapper">
+                <video muted preload="metadata" poster="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=400&h=400&fit=crop">
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+                </video>
+            </div>
+            <div class="play-overlay"><i class="fas fa-play-circle"></i></div>
+            <span class="badge"><i class="fas fa-video"></i> Video</span>
+            <div class="caption">City Pulse</div>
+        </div>
+
+        <!-- PHOTO 5 -->
+        <div class="media-item" data-type="photo" data-caption="Sunset Serenity · Seascape">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=400&fit=crop" alt="Sunset" loading="lazy" />
+            <span class="badge"><i class="fas fa-camera"></i> Photo</span>
+            <div class="caption">Sunset Serenity</div>
+        </div>
+
+    </div>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <div class="section-title"><i class="fas fa-quote-left"></i> Testimonials</div>
+
+    <div class="testimonial">
+        <p>"Alex captured our wedding perfectly. Every emotion, every smile — it's like reliving the day."</p>
+        <span class="client">— Sarah &amp; Mark</span>
+    </div>
+
+    <div class="testimonial">
+        <p>"The portraits are my all-time favorites. Professional, warm, and incredibly artistic."</p>
+        <span class="client">— Elena R.</span>
+    </div>
+
+    <div class="testimonial">
+        <p>"Amazing eye for detail. The landscape prints are the centerpiece of our home."</p>
+        <span class="client">— David K.</span>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+        &copy; 2026 <span>Alex Morgan</span> · Visual CV
+    </div>
+
+    <!-- ===== LIGHTBOX ===== -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></div>
+        <div class="lightbox-nav prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></div>
+        <div class="lightbox-nav next" id="lightboxNext"><i class="fas fa-chevron-right"></i></div>
+        <div class="lightbox-content" id="lightboxContent"></div>
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ---- LIGHTBOX ----
+            const lightbox = document.getElementById('lightbox');
+            const lightboxContent = document.getElementById('lightboxContent');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const lightboxCounter = document.getElementById('lightboxCounter');
+            const closeBtn = document.getElementById('lightboxClose');
+            const prevBtn = document.getElementById('lightboxPrev');
+            const nextBtn = document.getElementById('lightboxNext');
+
+            const mediaItems = document.querySelectorAll('.media-item');
+            let currentIndex = 0;
+            let mediaArray = [];
+
+            function getVisibleMedia() {
+                const items = [];
+                document.querySelectorAll('.media-item').forEach(el => {
+                    items.push(el);
+                });
+                return items;
+            }
+
+            function openLightbox(index) {
+                mediaArray = getVisibleMedia();
+                if (mediaArray.length === 0) return;
+                currentIndex = index;
+                showMedia(currentIndex);
+                lightbox.classList.add('active');
+                document.body.classList.add('no-scroll');
+            }
+
+            function showMedia(index) {
+                const item = mediaArray[index];
+                if (!item) return;
+
+                const type = item.dataset.type;
+                const caption = item.dataset.caption || '';
+
+                lightboxContent.innerHTML = '';
+
+                if (type === 'photo') {
+                    const img = item.querySelector('img');
+                    if (img) {
+                        const clone = img.cloneNode();
+                        clone.style.width = '100%';
+                        clone.style.maxHeight = '75vh';
+                        clone.style.objectFit = 'contain';
+                        clone.style.borderRadius = '8px';
+                        lightboxContent.appendChild(clone);
+                    }
+                } else if (type === 'video') {
+                    const videoEl = item.querySelector('video');
+                    if (videoEl) {
+                        const vid = document.createElement('video');
+                        vid.controls = true;
+                        vid.autoplay = true;
+                        vid.style.width = '100%';
+                        vid.style.maxHeight = '75vh';
+                        vid.style.borderRadius = '8px';
+                        vid.style.background = '#000';
+
+                        const src = videoEl.querySelector('source');
+                        if (src) {
+                            const newSrc = document.createElement('source');
+                            newSrc.src = src.src;
+                            newSrc.type = src.type;
+                            vid.appendChild(newSrc);
+                        }
+                        lightboxContent.appendChild(vid);
+                    }
+                }
+
+                lightboxCaption.textContent = caption || '';
+                lightboxCounter.textContent = `${index + 1} / ${mediaArray.length}`;
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                document.body.classList.remove('no-scroll');
+                const video = lightboxContent.querySelector('video');
+                if (video) video.pause();
+            }
+
+            function navigate(dir) {
+                if (mediaArray.length === 0) return;
+                let newIndex = currentIndex + dir;
+                if (newIndex < 0) newIndex = mediaArray.length - 1;
+                if (newIndex >= mediaArray.length) newIndex = 0;
+                currentIndex = newIndex;
+                showMedia(currentIndex);
+            }
+
+            // Click on media item
+            mediaItems.forEach((item, idx) => {
+                item.addEventListener('click', function(e) {
+                    // If clicking video controls, don't open lightbox
+                    if (e.target.closest('video')) return;
+                    openLightbox(idx);
+                });
+            });
+
+            // Lightbox controls
+            closeBtn.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) closeLightbox();
+            });
+            prevBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                navigate(-1);
+            });
+            nextBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                navigate(1);
+            });
+
+            // Keyboard
+            document.addEventListener('keydown', function(e) {
+                if (!lightbox.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') navigate(-1);
+                if (e.key === 'ArrowRight') navigate(1);
+            });
+
+            // ---- VIDEO: pause others when one plays ----
+            document.querySelectorAll('.media-item video').forEach(vid => {
+                vid.addEventListener('play', function() {
+                    document.querySelectorAll('.media-item video').forEach(other => {
+                        if (other !== vid) other.pause();
+                    });
+                });
+            });
+
+            // ---- Auto-pause videos when scrolling away (save battery) ----
+            let videoObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const video = entry.target;
+                    if (!entry.isIntersecting) {
+                        video.pause();
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            document.querySelectorAll('.media-item video').forEach(vid => {
+                videoObserver.observe(vid);
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
